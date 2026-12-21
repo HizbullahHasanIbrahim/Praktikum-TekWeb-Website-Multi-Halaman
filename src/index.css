@@ -1,0 +1,130 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Geist", system-ui, -apple-system, sans-serif;
+  --font-sans: "Geist", system-ui, -apple-system, sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, monospace;
+
+  --color-recessed: var(--bg-recessed);
+  --color-canvas: var(--bg-canvas);
+  --color-raised: var(--bg-raised);
+  --color-ink: var(--ink-primary);
+  --color-ink-secondary: var(--ink-secondary);
+  --color-ink-muted: var(--ink-muted);
+  --color-accent: var(--accent-color);
+  --color-accent-ink: var(--accent-ink);
+  --color-line: var(--border-line);
+}
+
+:root {
+  color-scheme: light;
+  --bg-recessed: #e3e5e8;
+  --bg-canvas: #f0f1f3;
+  --bg-raised: #fafbfb;
+  --ink-primary: #121316;
+  --ink-secondary: #4c4f57;
+  --ink-muted: #5c606a;
+  --accent-color: #1f4ce0;
+  --accent-ink: #ffffff;
+  --border-line: color-mix(in srgb, #121316 10%, transparent);
+  --shadow-card: 0 1px 2px rgba(18, 19, 22, 0.05), 0 12px 28px -14px rgba(18, 19, 22, 0.14);
+  --shadow-stage: 0 24px 48px -20px rgba(18, 19, 22, 0.24), 0 4px 12px -4px rgba(18, 19, 22, 0.1);
+  --shadow-dock: 0 20px 44px -12px rgba(18, 19, 22, 0.22);
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg-recessed: #0b0c0e;
+  --bg-canvas: #121316;
+  --bg-raised: #1a1c20;
+  --ink-primary: #f1f2f4;
+  --ink-secondary: #a2a6b0;
+  --ink-muted: #808592;
+  --accent-color: #7597ff;
+  --accent-ink: #0b0c0e;
+  --border-line: color-mix(in srgb, #f1f2f4 9%, transparent);
+  --shadow-card: inset 0 1px 0 rgba(255, 255, 255, 0.04), 0 14px 32px -16px rgba(0, 0, 0, 0.65);
+  --shadow-stage: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 28px 56px -18px rgba(0, 0, 0, 0.75);
+  --shadow-dock: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 24px 48px -12px rgba(0, 0, 0, 0.8);
+}
+
+@layer base {
+  html {
+    scrollbar-gutter: stable;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--bg-recessed);
+    color: var(--ink-primary);
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+    transition: background-color 240ms cubic-bezier(0.22, 1, 0.36, 1),
+      color 240ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  h1, h2, h3 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent-color);
+    outline-offset: 2px;
+  }
+}
+
+.elevated-stage {
+  box-shadow: var(--shadow-stage);
+}
+
+.elevated-dock {
+  background-color: var(--bg-raised);
+  box-shadow: var(--shadow-dock);
+}
+
+.depth-perspective {
+  perspective: 1200px;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+@keyframes vinyl-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.vinyl-spinning {
+  animation: vinyl-spin 6s linear infinite;
+}
+
+@keyframes eq-bar {
+  0%, 100% {
+    transform: scaleY(0.32);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.eq-bar {
+  transform-origin: bottom;
+  animation: eq-bar 0.85s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vinyl-spinning {
+    animation: none;
+  }
+
+  .eq-bar {
+    animation: none;
+    transform: scaleY(0.65);
+  }
+}
